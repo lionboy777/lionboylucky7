@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Tambola | Lionboy Lucky 7</title>
+<style>
+  :root { --red:#e10600; --red-glow:rgba(225,6,0,.55); --black:#0a0a0a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body {
+    background: radial-gradient(ellipse at 50% 35%, #2a0000 0%, #0a0a0a 65%);
+    color:#fff;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; min-height:100dvh;
+    overflow-x:hidden; text-align:center; padding:24px 16px;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 8vw, 3.6rem);
+    font-weight:900; letter-spacing:.12em; text-transform:uppercase;
+    color:#fff;
+    text-shadow: 0 0 18px var(--red-glow), 0 3px 0 var(--red);
+  }
+  h1 span { color:var(--red); }
+  .bar { width:80px; height:4px; background:var(--red); border-radius:4px; margin:14px auto 0; box-shadow:0 0 14px var(--red); }
+
+  /* 3D carousel */
+  .scene {
+    --w: min(46vw, 230px);
+    --h: calc(var(--w) * 1.75);
+    width:var(--w); height:var(--h);
+    margin: clamp(36px, 9vh, 70px) auto clamp(36px, 9vh, 70px);
+    perspective: 1100px;
+    position:relative;
+  }
+  .ring {
+    width:100%; height:100%; position:relative;
+    transform-style:preserve-3d;
+    animation: spin 28s linear infinite;
+  }
+  .card {
+    position:absolute; inset:0;
+    border:3px solid var(--red);
+    border-radius:14px;
+    background:#111;
+    overflow:hidden;
+    box-shadow: 0 0 22px var(--red-glow), inset 0 0 0 2px #000;
+    backface-visibility:visible;
+  }
+  .card img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card .ph {
+    display:none; width:100%; height:100%;
+    align-items:center; justify-content:center;
+    font-size:3rem; font-weight:900; color:var(--red);
+    background:linear-gradient(160deg,#1a1a1a,#000);
+  }
+  .card.missing img { display:none; }
+  .card.missing .ph { display:flex; }
+  .card:nth-child(1){ transform: rotateY(0deg)   translateZ(var(--r)); }
+  .card:nth-child(2){ transform: rotateY(72deg)  translateZ(var(--r)); }
+  .card:nth-child(3){ transform: rotateY(144deg) translateZ(var(--r)); }
+  .card:nth-child(4){ transform: rotateY(216deg) translateZ(var(--r)); }
+  .card:nth-child(5){ transform: rotateY(288deg) translateZ(var(--r)); }
+  .scene { --r: calc(var(--w) * 0.78); }
+  @keyframes spin { to { transform: rotateY(-360deg); } }
+  .scene:hover .ring { animation-play-state: paused; }
+
+  /* order button */
+  .order {
+    display:inline-block;
+    background:var(--red); color:#fff; text-decoration:none;
+    font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    font-size:.9rem; padding:11px 30px; border-radius:999px;
+    border:2px solid #000; outline:2px solid var(--red);
+    box-shadow:0 0 16px var(--red-glow);
+    transition: transform .2s, background .2s;
+  }
+  .order:hover, .order:active { background:#fff; color:var(--red); transform:scale(1.06); }
+
+  @media (prefers-reduced-motion: reduce){ .ring{ animation-duration:90s; } }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>Online <span>Tambola</span></h1>
+    <div class="bar"></div>
+  </header>
+
+  <!-- Put your 5 images in the "image" folder -->
+  <div class="scene">
+    <div class="ring">
+      <div class="card"><img src="image/1.jpg" alt="Tambola ticket 1"><div class="ph">1</div></div>
+      <div class="card"><img src="image/2.jpg" alt="Tambola ticket 2"><div class="ph">2</div></div>
+      <div class="card"><img src="image/3.png" alt="Tambola ticket 3"><div class="ph">3</div></div>
+      <div class="card"><img src="image/4.jpg" alt="Tambola ticket 4"><div class="ph">4</div></div>
+      <div class="card"><img src="image/5.jpg" alt="Tambola ticket 5"><div class="ph">5</div></div>
+    </div>
+  </div>
+
+  <a class="order" href="https://shop.lionboylucky7.online">Order Now</a>
+
+<script>
+  // Show a numbered placeholder if an image file is missing
+  document.querySelectorAll('.card img').forEach(function (img) {
+    function miss(){ img.parentElement.classList.add('missing'); }
+    img.addEventListener('error', miss);
+    if (img.complete && img.naturalWidth === 0) miss();
+  });
+</script>
+</body>
+</html>
